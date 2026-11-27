@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Registracija · Frizerski salon</title>
+<style>
+:root{color-scheme:light;--ink:#302533;--muted:#6d6570;--plum:#502f50;--deep:#332236;--lav:#efe7ef;--line:#e2dce2;--paper:#fffdfc;--bg:#f5f2f3;--danger:#912f44;--ok:#286047;font:15px/1.5 "Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input,a{font:inherit}a{color:inherit}button{cursor:pointer}button:disabled{opacity:.65;cursor:wait}:focus-visible{outline:3px solid #9c6f9e;outline-offset:2px}
+header{background:var(--deep);color:white}.bar{max-width:1150px;margin:auto;padding:17px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none}.brandmark{width:39px;height:39px;border:1px solid #bea4bb;border-radius:50%;display:grid;place-items:center;font:24px Georgia,serif}.brand strong{display:block;font:26px Georgia,serif;font-weight:400;letter-spacing:-.6px}.brand small{display:block;font-size:10px;letter-spacing:2px;color:#dacbdb;text-transform:uppercase}.toplinks{display:flex;align-items:center;gap:8px}.toplinks a{text-decoration:none;border-radius:8px;padding:9px 13px;font-size:13px}.toplinks a:hover,.toplinks a.current{background:#503a51}.frame{max-width:1150px;margin:50px auto;padding:0 26px;display:grid;grid-template-columns:minmax(0,.92fr) minmax(360px,1fr);gap:35px;align-items:start}
+.info{padding:35px 20px 20px 0}.eyebrow{font-weight:750;letter-spacing:2.2px;text-transform:uppercase;color:#785777;font-size:11px}.info h1{font:normal clamp(39px,5vw,65px)/1.03 Georgia,"Times New Roman",serif;letter-spacing:-1.6px;margin:17px 0 16px}.info p{color:var(--muted);font-size:16px;max-width:440px}.steps{display:grid;gap:12px;margin-top:30px}.step{display:flex;align-items:center;gap:13px;font-size:14px}.step span{width:36px;height:36px;background:#eee5ee;color:#5b365a;border-radius:50%;display:grid;place-items:center;font-weight:700;flex-shrink:0}.helper{background:#f0e9f0;border-radius:10px;padding:13px 15px;font-size:13px;color:#624e64;margin-top:29px;max-width:450px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:0 10px 35px #392b3b0d;padding:29px 31px}.panel h2{font:normal 32px/1.2 Georgia,serif;margin:0 0 8px}.intro{color:var(--muted);margin:0 0 22px;font-size:14px}.field{margin-bottom:15px}.field label{display:block;font-weight:650;font-size:13px;margin-bottom:6px}.field input{width:100%;min-height:44px;border:1px solid #cfc5ce;border-radius:8px;background:#fff;color:var(--ink);padding:10px 12px}.field input:focus{border-color:#6a486d;outline:2px solid #eaddea}.field input::placeholder{color:#99909b}.hint{font-size:12px;color:var(--muted);margin-top:5px}.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}.btn{display:inline-flex;justify-content:center;align-items:center;min-height:45px;padding:11px 17px;border:1px solid #cbbdca;background:#fff;border-radius:8px;font-weight:700;text-decoration:none;color:var(--plum);gap:6px}.btn.primary{background:var(--plum);border-color:var(--plum);color:white}.btn.primary:hover{background:var(--deep)}.btn.secondary:hover{background:var(--lav)}.btn.wide{width:100%;margin-top:7px}.msg{border-radius:8px;padding:12px 13px;font-size:13px;margin:0 0 17px}.msg[hidden],.signed[hidden],form[hidden]{display:none!important}.msg.error{background:#f7e9ed;color:var(--danger);border:1px solid #eed3dc}.msg.success{background:#e6f3eb;color:var(--ok);border:1px solid #cae5d4}.below{text-align:center;font-size:13px;color:var(--muted);margin-top:19px}.below a{color:var(--plum);font-weight:700}.pill{background:#eee6ee;color:#583956;padding:5px 11px;display:inline-block;border-radius:30px;font-size:12px;font-weight:700}.signed{text-align:center}.signed .circle{width:62px;height:62px;background:#e4f0e9;border-radius:50%;display:grid;place-items:center;font-size:28px;margin:10px auto 18px;color:#2c6b4c}.signed h3{font:normal 29px Georgia,serif;margin:0 0 6px}.signed p{color:var(--muted);margin:0 0 20px}.signed .buttons{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.smallprint{text-align:center;font-size:12px;color:var(--muted);margin:22px 0 0}.demo{border:1px dashed #bfb0c0;background:#fbf8fb;border-radius:10px;padding:14px 16px;margin:17px 0 20px}.demo strong{display:block;font-size:13px;margin-bottom:5px}.demo code{color:#6c3f6a;font-size:13px;overflow-wrap:anywhere}.demo small{display:block;margin-top:7px;color:var(--muted)}
+footer{text-align:center;color:#8a818c;font-size:12px;margin:36px auto;padding:0 24px 30px}
+@media(max-width:800px){.frame{margin:28px auto;grid-template-columns:1fr;gap:14px}.info{padding:9px 0 0}.info h1{font-size:37px}.info p{font-size:14px}.steps{display:none}.helper{margin-top:15px}.panel{padding:23px 21px}}
+@media(max-width:460px){.bar{padding:13px 14px}.brand strong{font-size:20px}.brand small{font-size:9px}.toplinks a{padding:8px}.frame{padding:0 14px}.two{grid-template-columns:1fr;gap:0}.info h1{font-size:33px}.panel h2{font-size:28px}}
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="termini.html"><span class="brandmark" aria-hidden="true">✂</span><span><strong>Frizerski salon</strong><small>Rezervacija termina</small></span></a><nav class="toplinks" aria-label="Navigacija"><a href="termini.html">Termini</a><a href="registracija.html" class="current" aria-current="page">Registracija</a><a href="prijava.html" >Prijava</a></nav></div></header>
+<main class="frame">
+<section class="info"><div class="eyebrow">Jednostavna online rezervacija</div><h1>Prvi korak prema novoj frizuri.</h1><p>Izradi korisnički račun kako bi kasnije mogao/la rezervirati termin i pregledavati vlastite rezervacije.</p><div class="steps"><div class="step"><span>01</span> Registriraj se ili se prijavi.</div><div class="step"><span>02</span> Odaberi uslugu, frizera i slobodan termin.</div><div class="step"><span>03</span> Potvrdi rezervaciju.</div></div></section>
+<section class="panel" aria-label="Obrazac za registraciju"><h2>Izradi račun</h2><p class="intro">Svi podaci osim telefonskog broja su obvezni.</p><div id="message" class="msg" role="alert" hidden></div>
+<form id="authForm" autocomplete="on"><div class="two"><div class="field"><label for="ime">Ime</label><input id="ime" name="ime" autocomplete="given-name" required maxlength="60" placeholder="npr. Iva"></div><div class="field"><label for="prezime">Prezime</label><input id="prezime" name="prezime" autocomplete="family-name" required maxlength="60" placeholder="npr. Horvat"></div></div>
+<div class="field"><label for="email">Adresa e-pošte</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="200" placeholder="ime@example.test"></div>
+<div class="field"><label for="telefon">Telefonski broj (neobavezno)</label><input id="telefon" name="telefon" type="tel" autocomplete="tel" maxlength="25" placeholder="npr. 091 234 5678"></div>
+<div class="field"><label for="lozinka">Lozinka</label><input id="lozinka" name="lozinka" type="password" autocomplete="new-password" minlength="8" required><div class="hint">Najmanje 8 znakova, jedno slovo i jedan broj.</div></div>
+<div class="field"><label for="potvrda">Potvrdi lozinku</label><input id="potvrda" name="potvrda" type="password" autocomplete="new-password" minlength="8" required></div>
+<button class="btn primary wide" id="submitBtn" type="submit">Izradi korisnički račun</button></form>
+<div id="signed" class="signed" hidden><div class="circle" aria-hidden="true">✓</div><h3>Već si prijavljen/a</h3><p><strong id="signedName"></strong><br><span id="signedEmail"></span></p><div class="buttons"><a class="btn primary" id="signedNext" href="termini.html">Pregledaj termine</a><button class="btn secondary" id="logoutBtn" type="button">Odjava</button></div></div><p class="below">Već imaš račun? <a href="prijava.html">Prijavi se</a></p><p class="smallprint">Registracijom se automatski dodjeljuje uloga klijenta.</p></section></main><script>
+'use strict';
+// Prototip: svi se podaci spremaju samo u ovaj preglednik, na istoj localhost adresi.
+const KEY_USERS='salon_korisnici';
+const KEY_SESSION='salon_prijavljeni';
+const enc=new TextEncoder();
+const el=id=>document.getElementById(id);
+function readJSON(key, fallback){
+  const raw=localStorage.getItem(key);
+  if(raw===null)return fallback;
+  try{return JSON.parse(raw)}catch{throw new Error('Pohranjeni podaci nisu valjani. Provjeri localStorage: '+key)}
+}
+function readUsers(){
+  const users=readJSON(KEY_USERS,[]);
+  if(!Array.isArray(users))throw new Error('salon_korisnici mora biti popis korisnika.');
+  return users;
+}
+function showMessage(text,type='error'){
+  const e=el('message');e.textContent=text;e.className='msg '+type;e.hidden=false;
+}
+function hideMessage(){el('message').hidden=true}
+function session(){return readJSON(KEY_SESSION,null)}
+function saveSession(user){
+  localStorage.setItem(KEY_SESSION,JSON.stringify({id:user.id,ime:user.ime,prezime:user.prezime||'',email:user.email,uloga:user.uloga}));
+}
+function hex(bytes){return [...bytes].map(n=>n.toString(16).padStart(2,'0')).join('')}
+function unhex(str){return new Uint8Array(str.match(/.{2}/g).map(b=>parseInt(b,16)))}
+function salt(){return hex(crypto.getRandomValues(new Uint8Array(16)))}
+async function passwordHash(password,sol,iterations=130000){
+  if(!crypto?.subtle)throw new Error('Za prijavu otvori aplikaciju preko http://localhost/salon/prijava.html (WAMP).');
+  const key=await crypto.subtle.importKey('raw',enc.encode(password),{name:'PBKDF2'},false,['deriveBits']);
+  const buffer=await crypto.subtle.deriveBits({name:'PBKDF2',salt:unhex(sol),iterations,hash:'SHA-256'},key,256);
+  return hex(new Uint8Array(buffer));
+}
+function normalizeEmail(email){return email.trim().toLowerCase()}
+function emailIsValid(email){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)}
+function currentUserScreen(){
+  const u=session();if(!u||!['klijent','administrator'].includes(u.uloga))return false;
+  el('authForm').hidden=true;
+  const pane=el('signed');pane.hidden=false;
+  el('signedName').textContent=`${u.ime} ${u.prezime||''}`.trim();
+  el('signedEmail').textContent=u.email;
+  const next=el('signedNext');
+  next.href=u.uloga==='administrator'?'admin.html':'termini.html';
+  next.textContent=u.uloga==='administrator'?'Otvori administraciju':'Pregledaj slobodne termine';
+  return true;
+}
+function logout(){localStorage.removeItem(KEY_SESSION);location.assign('prijava.html')}
+el('logoutBtn')?.addEventListener('click',logout);
+const signup=el('authForm');
+const go=el('submitBtn');
+currentUserScreen();
+signup.addEventListener('submit',async event=>{
+  event.preventDefault();hideMessage();
+  const data=new FormData(signup);
+  const ime=String(data.get('ime')||'').trim().replace(/\s+/g,' ');
+  const prezime=String(data.get('prezime')||'').trim().replace(/\s+/g,' ');
+  const email=normalizeEmail(String(data.get('email')||''));
+  const telefon=String(data.get('telefon')||'').trim();
+  const password=String(data.get('lozinka')||'');
+  const confirm=String(data.get('potvrda')||'');
+  if(ime.length<2||prezime.length<2){showMessage('Unesi ime i prezime (najmanje dva znaka).');return}
+  if(!emailIsValid(email)){showMessage('Unesi valjanu adresu e-pošte.');return}
+  if(telefon&&(telefon.replace(/\D/g,'').length<6||!/^\+?[\d() \-/]+$/.test(telefon))){showMessage('Telefonski broj nije ispravan.');return}
+  if(password.length<8||!/\p{L}/u.test(password)||!/[0-9]/.test(password)){showMessage('Lozinka mora imati barem 8 znakova, jedno slovo i jedan broj.');return}
+  if(password!==confirm){showMessage('Lozinka i potvrda lozinke nisu jednake.');return}
+  go.disabled=true;go.textContent='Spremanje računa…';
+  try{
+    const userSalt=salt();
+    const hash=await passwordHash(password,userSalt);
+    const action=()=>{
+      const users=readUsers();
+      if(users.some(x=>normalizeEmail(x.email||'')===email))throw new Error('Ta je adresa e-pošte već registrirana. Prijavi se ili koristi drugu adresu.');
+      const user={id:'kl-'+crypto.randomUUID(),ime,prezime,email,telefon,uloga:'klijent',lozinkaSol:userSalt,lozinkaHash:hash,iteracije:130000};
+      localStorage.setItem(KEY_USERS,JSON.stringify([...users,user]));
+    };
+    if(navigator.locks){await navigator.locks.request('salon_korisnici_upis',action)}else action();
+    location.assign('prijava.html?registriran=1&email='+encodeURIComponent(email));
+  }catch(err){showMessage(err.message||'Registracija nije uspjela.');go.disabled=false;go.textContent='Izradi korisnički račun'}
+});
+</script></body></html>
