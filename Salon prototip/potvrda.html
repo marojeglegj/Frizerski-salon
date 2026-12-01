@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potvrda rezervacije – Frizerski salon</title>
+<style>
+
+:root{
+  color-scheme:light;
+  --bg:#f5f2f3;--surface:#fcfbfa;--ink:#302533;--muted:#655c68;--line:#e1dbe1;
+  --primary:#502f50;--primary-ink:#ffffff;--accent:#6e466c;--danger:#913b49;
+  --ok:#285843;--radius:15px;
+  --font:"Segoe UI",Arial,sans-serif;--serif:Georgia,"Times New Roman",serif;
+}
+
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:14px 0}
+.brand{font:700 1.5rem/1 var(--serif);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+nav a,nav button{font:inherit;color:var(--ink);background:none;border:0;padding:8px 12px;border-radius:8px;text-decoration:none;cursor:pointer}
+nav a:hover,nav button:hover{background:var(--bg)}
+nav a[aria-current="page"]{font-weight:700;box-shadow:inset 0 -3px 0 var(--primary)}
+nav .cta{background:var(--primary);color:var(--primary-ink)}
+.user{color:var(--muted);padding:8px 4px 8px 12px;font-size:.95rem}
+main{padding:28px 0 56px}
+h1{font:700 clamp(1.6rem,4.5vw,2.3rem)/1.15 var(--serif);margin:0 0 6px}
+.lead{margin:0 0 24px;color:var(--muted);max-width:60ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.notice{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius);padding:16px 18px}
+.notice.err{border-left-color:var(--danger)}.notice.ok{border-left-color:var(--ok)}
+.notice h2{margin:0 0 4px;font-size:1.15rem}.notice p{margin:0 0 12px;color:var(--muted)}
+.btn{display:inline-block;font:inherit;font-weight:700;text-align:center;text-decoration:none;background:var(--primary);color:var(--primary-ink);border:2px solid var(--primary);border-radius:10px;padding:11px 20px;min-height:48px;cursor:pointer}
+.btn:hover{filter:brightness(1.12)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line);font-weight:600}
+.btn.danger{background:var(--danger);border-color:var(--danger);color:#fff}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:.95rem;z-index:20;max-width:90vw}
+[hidden]{display:none!important}
+footer{border-top:1px solid var(--line);padding:18px 0;color:var(--muted);font-size:.9rem}
+
+.rows{display:grid;grid-template-columns:max-content 1fr;gap:12px 28px;margin:0}
+.rows dt{font-weight:700}.rows dd{margin:0}
+.broj{font:700 2rem/1.1 var(--serif);margin:6px 0 16px}
+.check{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ok);color:#fff;font-size:1.4rem;margin-bottom:10px}
+h2.sub{font-size:1.2rem;margin:0 0 14px}
+@media (max-width:640px){.rows{grid-template-columns:1fr;gap:2px}.rows dd{margin-bottom:10px}.actions .btn{width:100%}}
+
+
+/* Uskladeno s ljubicastim izgledom stranica prijave i administracije. */
+body{font-size:15px}
+.wrap{max-width:1150px;padding:0 26px}
+header{background:#332236;color:#fff;border-bottom:0}
+header .bar{min-height:78px;padding:14px 0;gap:12px 24px}
+header .brand{display:inline-flex;align-items:center;gap:13px;font:400 1.55rem/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.04em;color:#fff}
+header .brand::before{content:"✂";display:grid;place-items:center;width:39px;height:39px;border:1px solid #b898b4;border-radius:50%;color:#f0dfe8;font:25px/1 Georgia,serif;flex-shrink:0}
+header nav{gap:5px}
+header nav a,header nav button{color:#f9f4f8;padding:9px 12px;font-size:.9rem;border-radius:8px}
+header nav a:hover,header nav button:hover,header nav a[aria-current="page"]{background:#503a51;color:#fff;box-shadow:none}
+header nav .cta{background:#eee6ef;color:#502f50;font-weight:650}
+header nav .cta:hover{background:#e5d8e7;color:#332236;filter:none}
+header .user{color:#dfcedf}
+main{padding-top:40px}
+h1{font:400 clamp(2.55rem,4.8vw,4.05rem)/1.06 Georgia,"Times New Roman",serif;letter-spacing:-.048em;margin-bottom:10px}
+h2{color:var(--ink)}
+.lead{font-size:1rem;line-height:1.55}
+.panel,.summary,.notice,.choice,.dialog,table{box-shadow:0 2px 9px #35273606}
+.panel,.summary{border-radius:15px}
+.btn{border-radius:8px;min-height:44px;font-size:.9rem}
+.btn:hover:not(:disabled){filter:none;background:#332236;color:white}
+.btn.ghost:hover:not(:disabled){background:#eee6ef;color:#502f50}
+.btn.danger:hover:not(:disabled){background:#752d3b;color:#fff}
+.choice:hover:not([aria-pressed="true"]){background:#f5eff5}
+.slot{border-color:#cfc6d0}
+.slot:hover:not(:disabled):not([aria-pressed="true"]){background:#f5eff5;border-color:#6e466c}
+input[type=date]:focus-visible,select:focus-visible{border-color:#6e466c}
+.notice{border-left-color:#6e466c;background:#f8f3f8}
+.notice.err{background:#f9eaec}
+.notice.ok{background:#f1f7f2}
+footer{background:#f5f2f3}
+@media(max-width:760px){
+  .wrap{padding:0 16px}
+  header .bar{gap:10px;min-height:65px}
+  header .brand{font-size:1.32rem}
+  header .brand::before{width:32px;height:32px;font-size:19px}
+  header nav a,header nav button{font-size:.82rem;padding:8px}
+  main{padding-top:26px}
+  h1{font-size:clamp(2.1rem,7vw,2.9rem)}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="bar">
+  <a class="brand" href="termini.html">Frizerski salon</a>
+  <nav id="nav" aria-label="Glavna navigacija"></nav>
+</div></div></header>
+
+<main class="wrap">
+  <h1>Provjerite podatke rezervacije</h1>
+  <p class="lead">Rezervacija vrijedi tek nakon potvrde. Dostupnost termina provjerava se ponovno pri potvrđivanju.</p>
+  <div id="view" aria-live="polite"></div>
+</main>
+<footer><div class="wrap">Prototip sustava za rezervaciju termina · podaci se pohranjuju u localStorage preglednika.</div></footer>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+var K={usluge:'salon_usluge',frizeri:'salon_frizeri',rez:'salon_rezervacije',raspored:'salon_raspored',odabir:'salon_odabir',user:'salon_prijavljeni'};
+var OPEN='09:00',CLOSE='17:00',STEP=30;
+function $(id){return document.getElementById(id);}
+function pad(n){return (n<10?'0':'')+n;}
+function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function parseDate(s){var p=String(s).split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+function toMin(t){var p=String(t).split(':');return +p[0]*60+(+p[1]);}
+function toTime(m){return pad(Math.floor(m/60))+':'+pad(m%60);}
+function fmtDate(s){var p=String(s).split('-');return p[2]+'.'+p[1]+'.'+p[0]+'.';}
+function startDate(datum,t){var d=parseDate(datum),m=toMin(t);d.setHours(Math.floor(m/60),m%60,0,0);return d;}
+function isWeekday(s){var d=parseDate(s).getDay();return d>=1&&d<=5;}
+function validDate(s){return /^\d{4}-\d{2}-\d{2}$/.test(s||'')&&iso(parseDate(s))===s;}
+function validTime(t){return /^([01]\d|2[0-3]):[0-5]\d$/.test(t||'');}
+function same(a,b){return String(a)===String(b);}
+function mk(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+function clear(n){while(n.firstChild)n.removeChild(n.firstChild);}
+function read(key,fb){try{var r=localStorage.getItem(key);if(r===null)return fb;var v=JSON.parse(r);return v===null?fb:v;}catch(e){return fb;}}
+function write(key,val){try{localStorage.setItem(key,JSON.stringify(val));return true;}catch(e){return false;}}
+function seed(key,val){try{if(localStorage.getItem(key)===null)localStorage.setItem(key,JSON.stringify(val));}catch(e){}}
+// Početne usluge i frizeri – samo ako ključ ne postoji (isti podaci kao u termini.html)
+function seedBasics(){
+  seed(K.usluge,[{id:1,naziv:'Šišanje',trajanje:30,aktivna:true},{id:2,naziv:'Feniranje',trajanje:30,aktivna:true},{id:3,naziv:'Bojanje kose',trajanje:60,aktivna:true}]);
+  seed(K.frizeri,[{id:1,ime:'Frizer 1',aktivan:true},{id:2,ime:'Frizer 2',aktivan:true}]);
+}
+function list(key){var a=read(key,[]);return Array.isArray(a)?a:[];}
+function findBy(arr,id){for(var i=0;i<arr.length;i++){if(arr[i]&&same(arr[i].id,id))return arr[i];}return null;}
+function isActive(r){return String(r.status||'').toLowerCase()==='aktivna';}
+function currentUser(){var u=read(K.user,null);return(u&&typeof u==='object'&&Object.keys(u).length)?u:null;}
+function userName(u){return[u.ime,u.prezime].filter(Boolean).join(' ')||u.email||'Korisnik';}
+function renderNav(current){
+  var u=currentUser(),nav=$('nav');clear(nav);
+  function a(href,text,cls){var e=mk('a',cls,text);e.href=href;if(href===current)e.setAttribute('aria-current','page');nav.appendChild(e);}
+  a('termini.html','Usluge i termini');a('moje-rezervacije.html','Moje rezervacije');
+  if(u){nav.appendChild(mk('span','user',userName(u)));
+    var b=mk('button',null,'Odjava');b.type='button';
+    b.addEventListener('click',function(){try{localStorage.removeItem(K.user);}catch(e){}toast('Odjavljeni ste.');if(window.onLogout)window.onLogout();});
+    nav.appendChild(b);}
+  else{a('prijava.html','Prijava');a('registracija.html','Registracija','cta');}
+}
+var _tt;function toast(m){var t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(_tt);_tt=setTimeout(function(){t.hidden=true;},3500);}
+// Radni intervali frizera za datum (minute), uvijek unutar 09:00–17:00 i samo radnim danom
+function radniIntervali(frizerId,datum,rasp){
+  if(!isWeekday(datum))return[];
+  var zapis=null;
+  for(var i=0;i<rasp.length;i++){if(rasp[i]&&same(rasp[i].frizerId,frizerId)&&rasp[i].datum===datum){zapis=rasp[i];break;}}
+  var l=zapis?(Array.isArray(zapis.intervali)?zapis.intervali:[]):[{od:OPEN,'do':CLOSE}],out=[];
+  l.forEach(function(iv){if(!iv||!validTime(iv.od)||!validTime(iv['do']))return;
+    var od=Math.max(toMin(iv.od),toMin(OPEN)),kr=Math.min(toMin(iv['do']),toMin(CLOSE));if(kr>od)out.push([od,kr]);});
+  return out;
+}
+// Pravilo preklapanja: novi početak < postojeći kraj I novi kraj > postojeći početak
+function preklapa(s,e,r){return s<toMin(r.kraj)&&e>toMin(r.pocetak);}
+
+(function(){
+  'use strict';
+  var view=$('view'), done=null; // done = podaci uspješne rezervacije (samo u memoriji)
+
+  function link(href,text,cls){var a=mk('a','btn'+(cls?' '+cls:''),text);a.href=href;return a;}
+  function message(kind,title,text,links){
+    clear(view);
+    var n=mk('div','notice'+(kind?' '+kind:''));
+    n.appendChild(mk('h2',null,title));n.appendChild(mk('p',null,text));
+    var act=mk('div','actions');(links||[]).forEach(function(l){act.appendChild(link(l[0],l[1],l[2]));});
+    n.appendChild(act);view.appendChild(n);
+  }
+
+  // Provjera odabira prema pravilima rezerviranja. Čita svježe podatke iz localStorage.
+  function provjeri(o){
+    var usluga=findBy(list(K.usluge),o&&o.uslugaId),frizer=findBy(list(K.frizeri),o&&o.frizerId);
+    if(!usluga||usluga.aktivna!==true)return{ok:false,razlog:'Odabrana usluga više nije dostupna.'};
+    if(!frizer||frizer.aktivan!==true)return{ok:false,razlog:'Odabrani frizer više nije dostupan.'};
+    if(!validDate(o.datum)||!validTime(o.pocetak))return{ok:false,razlog:'Odabir termina nije potpun.'};
+    var trajanje=+usluga.trajanje;
+    if(!(trajanje>0))return{ok:false,razlog:'Trajanje usluge nije valjano.'};
+    var s=toMin(o.pocetak),e=s+trajanje;
+    if(s%STEP!==0)return{ok:false,razlog:'Početak termina mora biti u koracima od 30 minuta.'};
+    if(!isWeekday(o.datum))return{ok:false,razlog:'Salon ne radi vikendom.'};
+    if(startDate(o.datum,o.pocetak)<=new Date())return{ok:false,razlog:'Odabrani termin je u prošlosti.'};
+    var iv=radniIntervali(frizer.id,o.datum,list(K.raspored));
+    if(!iv.some(function(x){return s>=x[0]&&e<=x[1];}))
+      return{ok:false,razlog:'Usluga ne završava unutar radnog vremena odabranog frizera.'};
+    var sukob=list(K.rez).some(function(r){return r&&isActive(r)&&same(r.frizerId,frizer.id)&&r.datum===o.datum&&validTime(r.pocetak)&&validTime(r.kraj)&&preklapa(s,e,r);});
+    if(sukob)return{ok:false,razlog:'Termin je u međuvremenu zauzet.',zauzet:true};
+    return{ok:true,usluga:usluga,frizer:frizer,kraj:toTime(e)};
+  }
+
+  function row(dl,k,v){dl.appendChild(mk('dt',null,k));dl.appendChild(mk('dd',null,v));}
+
+  function show(){
+    renderNav('');
+    var u=currentUser(),o=read(K.odabir,null);
+    if(done){return showSuccess();}
+    if(!o||typeof o!=='object'||o.uslugaId===undefined||!o.pocetak){
+      return message('','Nema odabranog termina','Prvo odaberite uslugu, frizera, datum i termin.',[['termini.html','Odaberi termin']]);
+    }
+    var p=provjeri(o);
+    if(!p.ok){
+      return message('err','Odabir nije moguće potvrditi',p.razlog+' Odaberite drugi termin.',[['termini.html','Natrag na odabir termina']]);
+    }
+    clear(view);
+    var panel=mk('div','panel');
+    var dl=mk('dl','rows');
+    row(dl,'Klijent',u?userName(u)+(u.email?' · '+u.email:''):'Niste prijavljeni');
+    row(dl,'Usluga',p.usluga.naziv+' · '+p.usluga.trajanje+' minuta');
+    row(dl,'Frizer',p.frizer.ime);
+    row(dl,'Termin',fmtDate(o.datum)+' od '+o.pocetak+' do '+p.kraj);
+    panel.appendChild(dl);
+    var act=mk('div','actions');
+    act.appendChild(link('termini.html','Natrag','ghost'));
+    if(!u){
+      panel.appendChild(mk('p',null,'')).style.margin='16px 0 0';
+      var n=mk('div','notice');n.style.marginTop='18px';
+      n.appendChild(mk('h2',null,'Za potvrdu je potrebna prijava'));
+      n.appendChild(mk('p',null,'Vaš odabir ostaje spremljen. Nakon prijave vratite se na ovu stranicu.'));
+      var a2=mk('div','actions');a2.style.marginTop='0';
+      a2.appendChild(link('prijava.html','Prijava'));a2.appendChild(link('registracija.html','Registracija','ghost'));
+      n.appendChild(a2);panel.appendChild(n);
+    }else if(u.uloga!==undefined&&String(u.uloga).toLowerCase()!=='klijent'){
+      var n2=mk('div','notice err');n2.style.marginTop='18px';
+      n2.appendChild(mk('p',null,'Rezervaciju može potvrditi samo prijavljeni klijent. Odjavite se i prijavite kao klijent.'));
+      panel.appendChild(n2);
+    }else{
+      var b=mk('button','btn','Potvrdi rezervaciju');b.type='button';
+      b.addEventListener('click',function(){potvrdi(b);});act.appendChild(b);
+    }
+    panel.appendChild(act);view.appendChild(panel);
+  }
+
+  function potvrdi(btn){
+    btn.disabled=true;
+    var u=currentUser(),o=read(K.odabir,null);
+    if(!u||(u.uloga!==undefined&&String(u.uloga).toLowerCase()!=='klijent')){btn.disabled=false;return show();}
+    // Ponovna provjera dostupnosti neposredno prije spremanja
+    var p=provjeri(o);
+    if(!p.ok){
+      return message('err',p.zauzet?'Termin je zauzet':'Termin nije moguće rezervirati',
+        p.razlog+' Vaša rezervacija nije spremljena. Odaberite drugi slobodan termin.',[['termini.html','Natrag na odabir termina']]);
+    }
+    // Strogo čitanje: ako popis rezervacija postoji, ali je oštećen, ništa se ne prebrisuje
+    var raw=null;try{raw=localStorage.getItem(K.rez);}catch(e){}
+    var rez=[];
+    if(raw!==null){try{rez=JSON.parse(raw);}catch(e){rez=null;}if(!Array.isArray(rez)){
+      return message('err','Pogreška pri spremanju','Podaci o rezervacijama nisu čitljivi pa rezervacija nije spremljena.',[['termini.html','Natrag']]);}}
+    var maxId=0;rez.forEach(function(r){var n=Number(r&&r.id);if(isFinite(n)&&n>maxId)maxId=n;});
+    var nova={id:maxId+1,klijentId:u.id,uslugaId:p.usluga.id,frizerId:p.frizer.id,datum:o.datum,pocetak:o.pocetak,kraj:p.kraj,status:'aktivna'};
+    rez.push(nova);
+    if(!write(K.rez,rez)){
+      return message('err','Pogreška pri spremanju','Rezervaciju nije moguće spremiti u preglednik.',[['termini.html','Natrag']]);
+    }
+    try{localStorage.removeItem(K.odabir);}catch(e){}   // sprječava dvostruko rezerviranje osvježavanjem
+    done={r:nova,usluga:p.usluga,frizer:p.frizer};
+    show();
+  }
+
+  function showSuccess(){
+    clear(view);
+    var panel=mk('div','panel');
+    panel.appendChild(mk('div','check','✓'));
+    panel.appendChild(mk('h2','sub','Rezervacija je potvrđena'));
+    panel.appendChild(mk('p',null,'Broj rezervacije'));
+    panel.appendChild(mk('div','broj','#'+done.r.id));
+    var dl=mk('dl','rows');
+    row(dl,'Usluga',done.usluga.naziv+' · '+done.usluga.trajanje+' minuta');
+    row(dl,'Frizer',done.frizer.ime);
+    row(dl,'Termin',fmtDate(done.r.datum)+' od '+done.r.pocetak+' do '+done.r.kraj);
+    row(dl,'Status','Aktivna');
+    panel.appendChild(dl);
+    var act=mk('div','actions');
+    act.appendChild(link('moje-rezervacije.html','Moje rezervacije'));
+    act.appendChild(link('termini.html','Nova rezervacija','ghost'));
+    panel.appendChild(act);view.appendChild(panel);
+  }
+
+  window.onLogout=function(){done=null;show();};
+  window.addEventListener('storage',function(){if(!done)show();});
+  window.addEventListener('pageshow',function(){if(!done)show();});
+  seedBasics();show();
+})();
+</script>
+</body>
+</html>
